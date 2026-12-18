@@ -5,7 +5,7 @@ Strong, advanced portfolio for **Ozoemena Chima Paschal** (Anointing Paschal), f
 - All projects with live visiting links and website thumbnails
 - Featured flagship products, category filters and live search
 - Project detail modal, services, skills, timeline and contact
-- No build step: a single static `index.html`
+- No build step: a single static `index.html` with self-hosted thumbnails and hero portrait
 
 ## Hosting
 
