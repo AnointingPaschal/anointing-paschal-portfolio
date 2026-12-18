@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of Ozoemena Chima Paschal (Anointing Paschal) — full-stack developer building church tech, fintech, social platforms, AI tools and media products. Explore live projects.">
 <meta name="theme-color" content="#07060d">
 <meta property="og:title" content="Anointing Paschal — Portfolio">
-<meta property="og:description" content="20+ products built and shipped: Gracepad, Stelix, PDM Messages archive, Orbit, MUSK, Veil and more.">
+<meta property="og:description" content="14 live products: Gracepad, Stelix, PDM Messages archive, MUSK, Veil and more — every one with a visiting link.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://anointing-paschal-portfolio.pages.dev/assets/paschal.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -58,7 +58,19 @@ nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(18px) saturate(140%);
 
 /* HERO */
 header{position:relative;z-index:1}
-.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;padding:78px 0 40px}
+.hero{position:relative;z-index:3;max-width:720px;padding:96px 0 84px}
+.hero-bg{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:#07060d}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 16%;animation:kenburns 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.18) translate(-2.5%,2%)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,6,13,.96) 0%,rgba(7,6,13,.88) 42%,rgba(7,6,13,.38) 68%,rgba(7,6,13,.12) 100%),linear-gradient(0deg,rgba(7,6,13,.95),transparent 46%),linear-gradient(180deg,rgba(7,6,13,.35),transparent 30%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(70% 80% at 30% 40%,#000,transparent);animation:gridmove 14s linear infinite}
+@keyframes gridmove{to{background-position:54px 54px,54px 54px}}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 11s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;left:-120px;top:-140px;background:rgba(244,63,94,.5)}
+.o2{width:360px;height:360px;right:6%;bottom:-180px;background:rgba(34,211,238,.38);animation-delay:-5s}
+@keyframes drift{to{transform:translate(70px,46px) scale(1.15)}}
+@media(max-width:700px){.hero{padding:330px 0 58px}.hero-img{object-position:center 8%}.hero-shade{background:linear-gradient(180deg,rgba(7,6,13,.08) 0%,rgba(7,6,13,.42) 34%,rgba(7,6,13,.94) 62%,rgba(7,6,13,.98) 100%)}}
+@media(prefers-reduced-motion:reduce){.hero-img,.hero-grid,.hero-orb{animation:none}}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--line2);border-radius:999px;font-size:.82rem;font-weight:700;color:#ffd5dd;background:rgba(244,63,94,.1)}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(52,211,153,.18);animation:pulse 1.8s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(52,211,153,.04)}}
@@ -187,23 +199,15 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted);f
 .top{color:var(--rose);font-weight:700}
 
 /* MODAL */
-.modal{position:fixed;inset:0;z-index:300;background:rgba(3,2,8,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;place-items:center;padding:20px}
-.modal.open{display:grid;animation:fade .25s}
 @keyframes fade{from{opacity:0}}
-.sheet{position:relative;background:#0e0c1d;border:1px solid var(--line2);border-radius:28px;max-width:780px;width:100%;max-height:90vh;overflow:auto;animation:pop .35s var(--ease)}
 @keyframes pop{from{transform:translateY(24px) scale(.97);opacity:0}}
-.sheet .thumb{aspect-ratio:16/8}
-.sheet .cat{right:64px}
-.sheet .body{padding:30px}
-.sheet .body p{flex:none}
-.close{position:absolute;top:14px;right:14px;z-index:6;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:rgba(7,6,13,.9);color:#fff;font-size:1rem;cursor:pointer;transition:.2s}
 .close:hover{background:var(--rose);border-color:var(--rose)}
 .url{font-size:.8rem;word-break:break-all;color:var(--muted)}
 
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
-@media(max-width:1000px){.hero{grid-template-columns:1fr;gap:40px;padding-top:48px}.portrait{order:-1;width:min(80%,400px)}.f1{left:-8px}.f2{right:-8px}.grid,.services{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.grid,.services{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:820px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:12px 24px 20px;background:rgba(7,6,13,.96);border-bottom:1px solid var(--line)}.links.open{display:flex}.burger{display:block}.navin>.btn{display:none}}
 @media(max-width:600px){.grid,.services{grid-template-columns:1fr}.search{margin-left:0;width:100%;min-width:0}.contact{padding:44px 22px}section{padding-top:68px}.float{display:none}.stat{padding:18px}.stat b{font-size:1.7rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -220,8 +224,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted);f
 <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
 </div></nav>
 
-<header id="top"><div class="wrap">
-<div class="hero">
+<header id="top">
+<div class="hero-bg">
+ <img class="hero-img" src="assets/paschal.jpg" alt="" aria-hidden="true" fetchpriority="high">
+ <div class="hero-shade"></div><div class="hero-grid"></div><div class="hero-orb o1"></div><div class="hero-orb o2"></div>
+ <div class="wrap"><div class="hero">
  <div>
   <span class="pill"><span class="dot"></span> Available for remote roles &amp; product builds</span>
   <h1>Anointing Paschal<span class="typed grad"><span id="typed"></span><span class="caret"></span></span></h1>
@@ -236,16 +243,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted);f
    <span>📍 Umudike, Abia, Nigeria · Remote worldwide</span>
   </div>
  </div>
- <div class="portrait">
-  <div class="ring"></div>
-  <div class="frame"><img src="assets/paschal.jpg" alt="Portrait of Anointing Paschal" width="1100" height="1100" fetchpriority="high"></div>
-  <div class="float f1"><span class="ico">🚀</span><div><b>20+</b><small>Products shipped</small></div></div>
-  <div class="float f2"><span class="ico">⚡</span><div><b>CEO</b><small>Spiritgate Technology</small></div></div>
- </div>
-</div>
+ </div></div></div>
+<div class="wrap">
 <div class="stats">
  <div class="stat reveal"><b data-count="8">0</b><span>Years building software</span></div>
- <div class="stat reveal"><b data-count="20">0</b><span>Live products &amp; platforms</span></div>
+ <div class="stat reveal"><b data-count="14">0</b><span>Live projects in this portfolio</span></div>
  <div class="stat reveal"><b data-count="838">0</b><span>Messages in the PDM archive</span></div>
  <div class="stat reveal"><b data-count="42">0</b><span>Documentaries published on Stelix</span></div>
 </div>
@@ -285,7 +287,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted);f
 <div class="tl">
 <div class="reveal"><small>2022 — PRESENT</small><b>CEO, Spiritgate Technology</b><p>Software, web development, hosting and digital transformation for businesses and ministries — including Gracepad, Stelix and client platforms.</p></div>
 <div class="reveal"><small>REMOTE CONTRACTS</small><b>Handshake Canada · Mercor</b><p>Remote contract work with international teams, alongside independent product building.</p></div>
-<div class="reveal"><small>2018 — 2022</small><b>BSc Computer Science — MOUAU</b><p>Michael Okpara University of Agriculture, Umudike. Built Lixbay, a multivendor marketplace &amp; real-estate platform for students, while on campus.</p></div>
+<div class="reveal"><small>2018 — 2022</small><b>BSc Computer Science — MOUAU</b><p>Michael Okpara University of Agriculture, Umudike.</p></div>
 <div class="reveal"><small>2016</small><b>Cisco Industrial Networking Specialist</b><p>Networking foundations that still shape how I design reliable, production systems.</p></div>
 </div>
 </div>
@@ -307,7 +309,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted);f
 <a href="#top" class="top">Back to top ↑</a>
 </div></footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Project details"><div class="sheet" id="sheet"></div></div>
 
 <script>
 const P=[
@@ -317,20 +318,15 @@ const P=[
 {name:"Stelix Vault Wallet",soft:1,cat:"Fintech",live:"https://stelix-v2-web.pages.dev/",tags:["Crypto","Custodial Wallet","Discipline"],desc:"A crypto lock & discipline app — lock funds away from impulse, with fingerprint-first signing and a real-time admin system.",long:"Stelix helps people keep crypto they would otherwise spend: custodial wallets, time-locked vaults, swap and token detail flows, and an admin console whose changes take effect in real time. Live on web; mobile build follows web verification."},
 {name:"GlowIDE Fintech",soft:1,cat:"Fintech",live:"https://glowide-fintech.pages.dev/",gh:"https://github.com/AnointingPaschal/glowide-fintech",tags:["Crypto Fintech","Super App"],desc:"A global crypto fintech super-app concept — wallets, swaps and a Nigeria USDT→NGN off-ramp designed around a licensed partner.",long:"GlowIDE explores a complete crypto fintech super application, including a compliant Nigeria-only USDT-to-NGN off-ramp route with a full KYB checklist prepared for a licensed partner."},
 {name:"AURUM Trading Bot",soft:1,cat:"Fintech",live:"https://aurum-bot.pages.dev/",gh:"https://github.com/AnointingPaschal/aurum-bot",tags:["Solana","Binance Alpha","Cloudflare"],desc:"A Cloudflare-hosted crypto trading bot for Solana and Binance Alpha — running paper-only until keys are added as Worker secrets.",long:"AURUM scans and trades Solana and Binance Alpha opportunities from Cloudflare Workers. It runs in honest paper mode: going live requires the owner's exchange keys stored only as Worker secrets, never in code or chat."},
-{name:"Snipe Spirit",noshot:["🎯","#be123c","#7c3aed"],soft:1,cat:"Fintech",live:"https://snipe-spirit.pages.dev/",gh:"https://github.com/AnointingPaschal/Snipe-Spirit",tags:["Trading Tool","Cloudflare"],desc:"A Cloudflare trading-bot dashboard for spotting and acting on fast-moving token opportunities.",long:"Snipe Spirit is an earlier Cloudflare-based trading tool with its own dashboard, D1-backed state and backup system — part of the research line that led to AURUM."},
-{name:"Orbit",art:["🪐","#be123c","#4f46e5"],soft:1,cat:"Social",gh:"https://github.com/AnointingPaschal/orbit-mobile",status:"Mobile App",tags:["Expo","Supabase","LiveKit","OTP"],desc:"A Telegram/Facebook-style community app — chats, groups, channels, Moments, Status and calls, with email OTP verified and real backends.",long:"Orbit is a production Expo mobile app with real Supabase, LiveKit and Firebase backends — no demo data. Advanced profiles with photos everywhere, searchable contacts, phone-contact discovery like WhatsApp, and a customisable red-accent design. Phone OTP awaits sender-ID approval."},
+{name:"Snipe Spirit",soft:1,cat:"Fintech",live:"https://snipe-spirit.pages.dev/",gh:"https://github.com/AnointingPaschal/Snipe-Spirit",tags:["Trading Tool","Cloudflare"],desc:"A Cloudflare trading-bot dashboard for spotting and acting on fast-moving token opportunities.",long:"Snipe Spirit is an earlier Cloudflare-based trading tool with its own dashboard, D1-backed state and backup system — part of the research line that led to AURUM."},
 {name:"MUSK",soft:1,cat:"Social",live:"https://musk-6gh.pages.dev/",gh:"https://github.com/AnointingPaschal/musk",tags:["Social Platform","Communication"],desc:"A premium global communication and social ecosystem — messaging, feed and community in one distinctive product.",long:"MUSK is a premium communication and social platform built as a complete ecosystem: conversations, feed, discovery and community spaces in a bold, polished interface."},
 {name:"Fan Tribe",soft:1,cat:"Social",live:"https://fan-tribe.pages.dev/",tags:["Creator Community","Quests","Game-like"],desc:"A game-like quest world where fans and creators complete missions, earn standing and grow community together.",long:"Fan Tribe turns fandom into a quest world: players complete missions, creators set challenges, and community engagement keeps people coming back through each other."},
 {name:"Echo Earth",soft:1,cat:"AI & Tools",live:"https://echo-earth-khj.pages.dev/",gh:"https://github.com/AnointingPaschal/echo-earth",tags:["Virtual World","Live Weather","3D"],desc:"A persistent virtual Earth mirroring real weather and time — a living world you can explore.",long:"Echo Earth is a persistent virtual planet that mirrors real-world weather, daylight and seasons, built as an explorable living world rather than a static map."},
-{name:"Veil Browser",noshot:["🛡️","#0f766e","#1d4ed8"],soft:1,cat:"AI & Tools",live:"https://veil-browser-2lj.pages.dev/",tags:["Browser","Privacy","Android APK"],desc:"A clean Chrome-style browser with Direct, Proxy and Tor modes — honest labels, real device identity, no fake privacy claims.",long:"Veil is a white, Chrome-style browser with Bing search and three routing modes. A full audit removed fingerprint spoofing: Veil shows your real device identity and never claims protection it isn't providing. Native Android APK v1.1.0 built via EAS."},
+{name:"Veil Browser",soft:1,cat:"AI & Tools",live:"https://veil-browser-2lj.pages.dev/",tags:["Browser","Privacy","Android APK"],desc:"A clean Chrome-style browser with Direct, Proxy and Tor modes — honest labels, real device identity, no fake privacy claims.",long:"Veil is a white, Chrome-style browser with Bing search and three routing modes. A full audit removed fingerprint spoofing: Veil shows your real device identity and never claims protection it isn't providing. Native Android APK v1.1.0 built via EAS."},
 {name:"VoiceBoom Mic",soft:1,cat:"AI & Tools",live:"https://voiceboom-mic.pages.dev/",tags:["Audio","Bluetooth Speaker","Web App"],desc:"Turn your phone into a microphone for a Bluetooth speaker — connect in settings, open the page, and speak.",long:"VoiceBoom streams your phone microphone to a connected Bluetooth speaker from the browser, with honest guidance on the normal 150–300ms delay. Built for small gatherings, classes and church overflow."},
-{name:"08 City Portal",soft:1,cat:"Client Work",live:"https://08-city-portal.pages.dev/",gh:"https://github.com/AnointingPaschal/08-city-portal",tags:["Real Estate","Client Portal","Admin"],desc:"A client, realtor and admin portal demo for Pamtech's 08 City Garden Estate — real units (₦85M–₦260M) and payment plans.",long:"A working portal demo for a real-estate estate: browse real units and payment plans as a client, manage leads as a realtor, and oversee everything as admin — built as a pitch-ready system, live on Cloudflare Pages."},
 {name:"Jason FX Academy",cat:"Client Work",live:"https://jason-fx-academy.pages.dev/",gh:"https://github.com/AnointingPaschal/jason-fx-academy",tags:["Landing Page","Lead Generation"],desc:"A lead-generation landing page for a forex academy — embedded video, mentorship offer and a working enrolment form.",long:"A conversion-focused landing page with embedded video, mentorship positioning and a lead form wired to email. The pages.dev address is live; the custom domain is being recovered with its registrar."},
 {name:"Pneuma Domain Ministry",cat:"Church Tech",live:"https://pneuma-domain-ministry.pages.dev/",gh:"https://github.com/AnointingPaschal/pneuma-domain-ministry",tags:["Ministry Website","Design"],desc:"The official website for Pneuma Domain Ministry — ministry identity, messages and conference presence online.",long:"The web home of Pneuma Domain Ministry (PDM), presenting the ministry, its messages archive and events such as the International Gym-Tonguing Conference, in the ministry's navy-and-blue identity."},
-{name:"THE MAID THEY ALL HATED",art:["🎬","#9f1239","#6d28d9"],cat:"Media",status:"In Production",tags:["AI Film","42 Scenes","YouTube"],desc:"A 42-scene Nigerian AI drama film — Nneka Eze clears her framed father. All 42 scene images generated with locked character & location sheets.",long:"An original Nigerian screenplay produced as an AI film: 30 wardrobe sheets, 18 location and 7 prop sheets, all 42 scene images in script order, a 33-page video-prompts book, and a verified 1-minute cut from real generated clips. Full film runs about 20–21 minutes at full dialogue."},
-{name:"THE VERDICT",art:["⚖️","#b45309","#7f1d1d"],cat:"Media",status:"In Production",tags:["Short Film","Christian","Supernatural"],desc:"An 8–12 minute Christian supernatural short film, plus four AI story Shorts in the same spiritual-warfare format.",long:"THE VERDICT is a Christian supernatural short film built with AI generation, alongside four AI story Shorts teaching spiritual truths — made, awaiting publication."},
-{name:"ScrollGuard",art:["🔒","#0e7490","#4338ca"],cat:"AI & Tools",status:"Concept / Planned",tags:["Digital Wellbeing","Android","Discipline"],desc:"An Android-first AI digital-wellbeing app with a strict 30-day Discipline Lock, delayed changes and accountability-partner approval.",long:"ScrollGuard is a designed (not yet built) discipline system: a 30-day lock you cannot casually undo — 24-hour delayed changes, accountability-partner approval and a 2-hour emergency override, with honest Standard/Secure mode limits."},
-{name:"Lixbay",art:["🛒","#be185d","#c2410c"],cat:"Client Work",status:"Campus Venture",tags:["Marketplace","Real Estate","Handyman Services"],desc:"A multivendor marketplace & real-estate platform built on campus — student buying/selling, lodge rentals, land listings and handyman services.",long:"Lixbay let students buy and sell, find and rent lodges, view land for sale, and hire handymen like plumbers listed near them. Built at MOUAU; it could not be sustained at the time for lack of finance — and it taught me product the hard way."}
+
 ];
 const skills=[["React · Next.js · TypeScript",94],["Cloudflare Pages · Workers · D1",92],["React Native · Expo (Mobile)",90],["Node.js · APIs · Supabase · Firebase",90],["PHP · Laravel · MySQL",86],["AI Integration & Automation",93],["Web3 · Crypto Products",85],["UI Design & Product Thinking",89]];
 const $=id=>document.getElementById(id);
@@ -357,7 +353,7 @@ function card(p,i){
   <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
   <div class="actions">
    ${live?`<a class="btn primary small" href="${p.live}" target="_blank" rel="noopener">Visit ↗</a>`:p.gh?`<a class="btn primary small" href="${p.gh}" target="_blank" rel="noopener">GitHub ↗</a>`:`<span class="btn small" style="opacity:.65;cursor:default">${st}</span>`}
-   <button class="btn small" onclick="openModal(${i})">Details</button>
+   <a class="btn small" href="projects/${slug(p.name)}.html">Details →</a>
   </div></div></article>`;
 }
 const cats=["All",...new Set(P.map(p=>p.cat))];
@@ -385,19 +381,6 @@ $('skills').innerHTML=skills.map(([n,v])=>`<div class="skill"><div class="row">$
 const stack=["React","Next.js","TypeScript","Cloudflare Workers","Expo","Supabase","Node.js","Laravel","AI Automation","Web3","D1","LiveKit","Firebase"];
 $('track').innerHTML=[...stack,...stack].map(s=>`<span>${s}</span>`).join('');
 
-/* modal */
-let lastFocus=null;
-function openModal(i){const p=P[i];const m=$('modal');lastFocus=document.activeElement;
- $('sheet').innerHTML=`<div class="thumb">${media(p)}<span class="status ${p.live?'':'plan'}">${p.status||'● LIVE'}</span><span class="cat">${p.cat}</span><button class="close" onclick="closeModal()" aria-label="Close">✕</button></div>
- <div class="body"><h3 style="font-size:1.55rem">${p.name}</h3><p>${p.long}</p>${p.soft&&p.live?'<div class="testnote">🧪 This is software — the web version you can visit is a test version of the software.</div>':''}
- <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
- <div class="actions">${p.live?`<a class="btn primary" href="${p.live}" target="_blank" rel="noopener">Visit Live Project ↗</a>`:''}${p.gh?`<a class="btn" href="${p.gh}" target="_blank" rel="noopener">View on GitHub ↗</a>`:''}</div>
- ${p.live?`<p class="url">${p.live}</p>`:''}</div>`;
- m.classList.add('open');document.body.style.overflow='hidden';m.querySelector('.close').focus();}
-function closeModal(){$('modal').classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
-$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-
 /* nav */
 $('burger').addEventListener('click',()=>{const o=$('links').classList.toggle('open');$('burger').setAttribute('aria-expanded',o);});
 $('links').addEventListener('click',()=>$('links').classList.remove('open'));
@@ -419,7 +402,7 @@ const phrases=["I build complete products people can actually use.","Church tech
 
 /* reveal + counters + skill bars */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
- e.target.querySelectorAll?.('[data-count]').forEach(el=>{const end=+el.dataset.count;let n=0;const step=Math.max(1,Math.round(end/45));const t=setInterval(()=>{n+=step;if(n>=end){n=end;clearInterval(t);}el.textContent=n+(end===20||end===8?'+':'');},28);});
+ e.target.querySelectorAll?.('[data-count]').forEach(el=>{const end=+el.dataset.count;let n=0;const step=Math.max(1,Math.round(end/45));const t=setInterval(()=>{n+=step;if(n>=end){n=end;clearInterval(t);}el.textContent=n+(end===8?'+':'');},28);});
  (e.target.id==='skills'?e.target.querySelectorAll('.bar i'):[]).forEach(b=>b.style.width=b.dataset.w+'%');
  io.unobserve(e.target);}),{threshold:.15});
 document.querySelectorAll('.reveal,#skills').forEach(el=>io.observe(el));
