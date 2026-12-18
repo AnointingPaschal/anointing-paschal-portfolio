@@ -231,7 +231,8 @@ const P=[
 ];
 const skills=[["React · Next.js · TypeScript",94],["Cloudflare Pages · Workers · D1",92],["React Native · Expo (Mobile)",90],["Node.js · APIs · Supabase · Firebase",90],["PHP · Laravel · MySQL",86],["AI Integration & Automation",93],["Web3 · Crypto Products",85],["UI Design & Product Thinking",89]];
 document.getElementById('yr').textContent=new Date().getFullYear();
-const shot=n=>`thumbs/${n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}.webp`;
+const slug=n=>n.toLowerCase().replace(/&/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const shot=p=>`assets/thumbs/${slug(p.name)}.jpg`;
 const initials=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
 function card(p,i){
  const live=p.live, st=p.status||"● LIVE";
