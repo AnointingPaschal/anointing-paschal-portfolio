@@ -9,7 +9,7 @@
 <meta property="og:description" content="20+ products built and shipped: Gracepad, Stelix, PDM Messages archive, Orbit, MUSK, Veil and more.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://anointing-paschal-portfolio.pages.dev/assets/paschal.jpg">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><rect width='100' height='100' rx='22' fill='%230b1226'/><text x='50' y='66' font-size='52' font-family='Arial' font-weight='bold' fill='%2322d3ee' text-anchor='middle'>A</text></svg>">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -232,7 +232,7 @@ const P=[
 const skills=[["React · Next.js · TypeScript",94],["Cloudflare Pages · Workers · D1",92],["React Native · Expo (Mobile)",90],["Node.js · APIs · Supabase · Firebase",90],["PHP · Laravel · MySQL",86],["AI Integration & Automation",93],["Web3 · Crypto Products",85],["UI Design & Product Thinking",89]];
 document.getElementById('yr').textContent=new Date().getFullYear();
 const slug=n=>n.toLowerCase().replace(/&/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const shot=p=>`assets/thumbs/${slug(p.name)}.jpg`;
+const shot=name=>`assets/thumbs/${slug(name)}.jpg`;
 const initials=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
 function card(p,i){
  const live=p.live, st=p.status||"● LIVE";
